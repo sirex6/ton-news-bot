@@ -2,7 +2,8 @@
 import asyncio, json, logging, os, urllib.request, urllib.parse, urllib.error
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log=logging.getLogger("nft-scanner")
-TOKEN=os.getenv("BOT_TOKEN")
+# Backward-compatible fallback for the environment-variable name already set in Render.
+TOKEN=os.getenv("BOT_TOKEN") or os.getenv("TOKEN_BOTTOKEN_BOT")
 if not TOKEN or TOKEN=="PASTE_YOUR_NEW_BOT_TOKEN_HERE": raise SystemExit("BOT_TOKEN is not configured. Add it in Render Environment.")
 API=f"https://api.telegram.org/bot{TOKEN}/"
 DEMO_LISTINGS=[{"name":"Demo Gift #104","collection":"Demo Collection","buy":15.0,"offer":17.0},{"name":"Demo Gift #208","collection":"Demo Collection","buy":22.0,"offer":24.5},{"name":"Demo Gift #311","collection":"Demo Collection","buy":8.0,"offer":8.4},{"name":"Demo Gift #427","collection":"Demo Collection","buy":31.0,"offer":36.0}]
